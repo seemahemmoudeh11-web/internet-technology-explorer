@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Technology Portal</title>
+    <style>
+        /* CSS: Professional Design and Structure */
+        :root {
+            --primary: #06385b;
+            --accent: #5283a6;
+            --bg: #6b8ba8;
+            --white: #DBE9FA;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* Navigation Buttons */
+        .menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Content Sections (Hidden by default) */
+        .content-section {
+            display: none;
+            text-align: left;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .back-btn {
+            background-color: #95a5a6;
+            margin-top: 20px;
+        }
+
+        .table-style {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .table-style td, .table-style th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        .diagram-box {
+            background: #eee;
+            padding: 20px;
+            text-align: center;
+            border: 2px dashed #999;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-container">
+    <div id="home-menu">
+        <h1>Internet Technology Explorer</h1>
+        <p>Select a module below to begin the demonstration.</p>
+        <div class="menu">
+            <button onclick="showPage('design')">Web Design & Cloud</button>
+            <button onclick="showPage('tech')">Internet Technology</button>
+            <button onclick="showPage('transmission')">Data Transmission</button>
+            <button onclick="showPage('cloud')">Cloud Integration</button>
+        </div>
+    </div>
+
+    <div id="design" class="content-section">
+        <h2>Web Design Principles</h2>
+        <h3>The Concept of Modern Cloud Connectivity</h3>
+        <p>Web design today relies heavily on cloud computing. By utilizing HTML for structure and CSS for presentation, developers can create interfaces that fetch data from remote servers. This "data transmission" allows users to interact with complex software directly through a simple web browser, removing the need for local installations.</p>
+        <button onclick="triggerAlert()">Interactive Feature</button>
+        <br><button class="back-btn" onclick="showHome()">Back to Menu</button>
+    </div>
+
+    <div id="tech" class="content-section">
+        <h2>Internet Technology</h2>
+        <h3>DNS Server Functionality</h3>
+        <p>DNS (Domain Name System) acts like a phonebook. <strong>Example:</strong> When you type "google.com", a DNS server translates that name into the IP address "142.250.190.46".</p>
+        <h3>Broadband: Fiber-Optics</h3>
+        <p>Fiber-optic broadband uses pulses of light sent through glass fibers. It provides the highest bandwidth because light travels faster and carries more data than electrical signals in copper wires.</p>
+        <button class="back-btn" onclick="showHome()">Back to Menu</button>
+    </div>
+
+    <div id="transmission" class="content-section">
+        <h2>Data Transmission</h2>
+        <h3>Full-Duplex Method</h3>
+        <div class="diagram-box">
+            <strong>Full-Duplex Diagram</strong><br>
+            [Node A] <== Simultaneous Data Flow ==> [Node B]
+        </div>
+        
+        <h3>Error Checking: Checksum</h3>
+        <p>A Checksum is an error-checking method where a numerical value is calculated based on the bits in a data packet. The receiver performs the same calculation; if the numbers don't match, the data is rejected as corrupted.</p>
+        <button class="back-btn" onclick="showHome()">Back to Menu</button>
+    </div>
+
+    <div id="cloud" class="content-section">
+        <h2>Cloud Integration Simulation</h2>
+        <h3>Cloud vs. Traditional Storage</h3>
+        <table class="table-style">
+            <tr>
+                <th>Feature</th>
+                <th>Traditional Storage</th>
+                <th>Cloud Storage</th>
+            </tr>
+            <tr>
+                <td>Location</td>
+                <td>Local Hard Drive</td>
+                <td>Remote Data Centers</td>
+            </tr>
+            <tr>
+                <td>Access</td>
+                <td>Physical Connection</td>
+                <td>Anywhere (Internet)</td>
+            </tr>
+        </table>
+        <p>The main difference is that cloud storage offers "elasticity," meaning you can increase your storage space instantly, whereas traditional storage requires purchasing physical hardware.</p>
+        <button class="back-btn" onclick="showHome()">Back to Menu</button>
+    </div>
+</div>
+
+<script>
+    /* JavaScript: Logic to switch between "pages" */
+    function showPage(pageId) {
+        // Hide home menu
+        document.getElementById('home-menu').style.display = 'none';
+        
+        // Hide all sections first
+        const sections = document.getElementsByClassName('content-section');
+        for (let section of sections) {
+            section.style.display = 'none';
+        }
+        
+        // Show the selected section
+        document.getElementById(pageId).style.display = 'block';
+    }
+
+    function showHome() {
+        // Hide all sections
+        const sections = document.getElementsByClassName('content-section');
+        for (let section of sections) {
+            section.style.display = 'none';
+        }
+        
+        // Show home menu
+        document.getElementById('home-menu').style.display = 'block';
+    }
+
+    function triggerAlert() {
+        alert("JavaScript Interactivity: This simulates a response from a Cloud API!");
+    }
+</script>
+
+</body>
+</html>
